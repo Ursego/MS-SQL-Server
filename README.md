@@ -1,2 +1,1 @@
-# SqlServerDebugging
-Debugging MS SQL Server code without debugger
+See the header comment of the dbg proc
