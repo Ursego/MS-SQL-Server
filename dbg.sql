@@ -30,8 +30,8 @@ EXAMPLES OF USE:
 Save the following examples in a file and change "mjones" to your personal marker.
 Each time you need to debug, copy-paste the needed line and customize:
 
-EXEC dbg 'CALLED', 'mjones'; -- add at the beginning of the proc to check if it was called
-EXEC dbg 'FINISH', 'mjones'; -- add at the end of the proc to check if the whole code was executed (if you suspect a crash in the middle)
+EXEC dbg 'CALLED', 'mjones'; -- add in the beginning of the proc to check if it was called
+EXEC dbg 'FINISH', 'mjones'; -- add in the end of the proc to check if the whole code has been executed (if you suspect a crash in the middle)
 EXEC dbg '<<1>>', 'mjones'; -- add to a code block (like IF...) to check if the program flow entered it ('<<1>>', '<<2>>' etc. for different blocks)
 
 ***************************************************************************************************************************************************
@@ -40,8 +40,7 @@ Capture vars values:
 1. Create the var:
 DECLARE @dbg_msg NVARCHAR(MAX)
 
-2. Populate it with the debug info.
-Copy and customize one of the next lines, depending on the number of vars you need to debug (CONCAT will convert numeric vars to strings):
+2. Copy and customize one of the next lines, depending on the number of vars you need to debug (CONCAT will convert numeric vars to strings):
 SET @dbg_msg = CONCAT('@v1=', @v1)
 SET @dbg_msg = CONCAT('@v1=', @v1, ', @v2=', @v2)
 SET @dbg_msg = CONCAT('@v1=', @v1, ', @v2=', @v2, ', @v3=', @v3)
@@ -54,7 +53,7 @@ EXEC dbg @dbg_msg, 'mjones';
 ***************************************************************************************************************************************************
 Some procs are running for longer than 30 seconds (especially batch jobs). Debug them this way:
 
-1. Add at the beginning (since @i_delete_old_records is not passed, this call will clean up after your previous session):
+1. Add in the beginning (since @i_delete_old_records is not passed, this call will clean up after your previous session):
 EXEC dbg 'CALLED', 'mjones';
 
 2. In ALL (!!!) subsequent calls, pass @i_delete_old_records = 0:
